@@ -35,6 +35,7 @@
           @toggle="toggleBook(book.id)"
           @delete="deleteBook(book.id)"
           @rate="rateBook(book.id, $event)"
+          @favorite="toggleFavorite(book.id)"
         />
 
       </div>
@@ -88,7 +89,8 @@ const addBook = (bookData) => {
     id: Date.now(),
     ...bookData,
     completed: false,
-    rating: 0
+    rating: 0,
+    favorite: false
   }
 
   books.value.push(newBook)
@@ -143,6 +145,21 @@ const deleteBook = (id) => {
         b => b.id !== id
       )
 
+  }
+
+}
+
+
+
+const toggleFavorite = (id) => {
+
+  const book =
+    books.value.find(
+      b => b.id === id
+    )
+
+  if (book) {
+    book.favorite = !book.favorite
   }
 
 }

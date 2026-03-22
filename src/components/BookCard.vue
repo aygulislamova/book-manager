@@ -1,14 +1,35 @@
 <template>
-  <div class="book-card" :class="{ completed: book.completed }">
+
+  <div
+    class="book-card"
+    :class="{ completed: book.completed }"
+  >
+
     <div class="book-info">
-      <h3>{{ book.title }}</h3>
-      <p class="author">{{ book.author }}</p>
-      <span class="genre">{{ book.genre }}</span>
+
+      <h3>
+        {{ book.title }}
+        <span v-if="book.favorite">⭐</span>
+      </h3>
+
+      <p class="author">
+        {{ book.author }}
+      </p>
+
+      <span class="genre">
+        {{ book.genre }}
+      </span>
+
     </div>
+
 
     <div class="book-actions">
 
-      <div v-if="book.completed" class="rating">
+      <div
+        v-if="book.completed"
+        class="rating"
+      >
+
         <span
           v-for="star in 5"
           :key="star"
@@ -16,107 +37,84 @@
         >
           {{ star <= book.rating ? '★' : '☆' }}
         </span>
+
       </div>
+
 
       <button
         @click="$emit('toggle')"
-        :class="['btn', book.completed ? 'btn-secondary' : 'btn-primary']"
+        class="btn"
       >
-        {{ book.completed ? 'Прочитано' : 'Отметить прочитанной' }}
+        {{ book.completed
+          ? 'Прочитано'
+          : 'Отметить'
+        }}
       </button>
+
+
+      <button
+        @click="$emit('favorite')"
+        class="btn"
+      >
+        {{ book.favorite ? '★' : '☆' }}
+      </button>
+
 
       <button
         @click="$emit('delete')"
-        class="btn btn-danger"
+        class="btn"
       >
         ✕
       </button>
 
+
     </div>
+
   </div>
+
 </template>
 
+
 <script setup>
+
 defineProps(['book'])
-defineEmits(['toggle', 'delete', 'rate'])
+
+defineEmits([
+  'toggle',
+  'delete',
+  'rate',
+  'favorite'
+])
+
 </script>
 
+
 <style scoped>
+
 .book-card {
   background: white;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 10px;
+  margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  transition: all 0.3s;
 }
 
-.book-card.completed {
-  background: #f0f7f0;
-  opacity: 0.8;
-}
-
-.book-info {
-  flex: 1;
-}
-
-.book-info h3 {
-  margin-bottom: 4px;
-  color: #333;
-}
-
-.author {
-  color: #666;
-  font-size: 0.9em;
-  margin-bottom: 4px;
-}
-
-.genre {
-  background: #e0e0e0;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.8em;
+.completed {
+  opacity: 0.6;
 }
 
 .book-actions {
   display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.rating {
-  display: flex;
-  gap: 2px;
+  gap: 5px;
 }
 
 .rating span {
-  font-size: 20px;
   cursor: pointer;
-  color: gold;
 }
 
 .btn {
-  padding: 8px 12px;
-  border: none;
-  border-radius: 4px;
+  padding: 5px;
   cursor: pointer;
 }
 
-.btn-primary {
-  background: #4CAF50;
-  color: white;
-}
-
-.btn-secondary {
-  background: #2196F3;
-  color: white;
-}
-
-.btn-danger {
-  background: #f44336;
-  color: white;
-}
 </style>
